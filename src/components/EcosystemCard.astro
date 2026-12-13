@@ -55,7 +55,8 @@ const {
 ---
 <div class="group flex flex-col p-7 md:p-8 border border-border bg-card/40 hover:border-accent/60 transition-colors">
   <div class="flex items-center gap-3 mb-4">
-    {logo && (
+    <slot name="logo" />
+    {logo && !Astro.slots.has('logo') && (
       <img
         src={logo}
         alt=""
