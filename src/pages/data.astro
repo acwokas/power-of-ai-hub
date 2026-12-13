@@ -8,6 +8,8 @@ import { loadDataUtilities } from '../lib/data-utilities';
 // used to read the same hand-typed constant, which kept them consistent
 // with each other and wrong together.
 const dataUtilities = await loadDataUtilities();
+const hdbhood = { name: 'HDBhood', url: 'https://hdbhood.sg/', description: 'Compare HDB resale prices across towns, look up past sales by block and see how rents have changed.', sourceUrl: 'https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view' };
+const listedUtilities = [...dataUtilities, hdbhood];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -15,10 +17,10 @@ const jsonLd = {
   name: 'The data utility layer',
   url: 'https://democratising.ai/data',
   description:
-    'Three independent Singapore data sites built on named public registers, each dated and sourced rather than asserted.',
+    'Independent Singapore data sites built on named public sources for jobs, transport, business and housing.',
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: dataUtilities.map((site, index) => ({
+    itemListElement: listedUtilities.map((site, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       item: {
@@ -35,7 +37,7 @@ const jsonLd = {
 ---
 <BaseLayout
   title="The data utility layer - DEMOCRATISING.AI"
-  description="Three independent Singapore data sites built on named public registers: PayLine, COEwatch and DueDate. Real figures, dated and sourced, not marketing copy."
+  description="Independent Singapore data sites: PayLine, COEwatch, DueDate and HDBhood. Explore job pay, COE results, filing deadlines and HDB prices and rents."
 >
   <main>
     <section class="bg-background border-b border-border/60">
@@ -45,13 +47,12 @@ const jsonLd = {
           The data utility layer
         </h1>
         <p class="max-w-3xl text-lg md:text-xl text-foreground/85 leading-relaxed">
-          Three independent Singapore sites, each built to answer one narrow question from a named
-          public register: what a job actually pays, what a COE category actually cleared for,
-          when a filing is actually due. No aggregation, no averages standing in for the source.
-          Every figure below is dated and linked back to where it came from.
+          Independent Singapore sites that put public data to work: what employers advertise, what
+          a COE category cleared for, when a filing is due and how HDB prices and rents compare.
+          Each site explains where its data comes from.
         </p>
         <p class="max-w-3xl text-base text-foreground/70 leading-relaxed mt-4">
-          A fourth site, <a href="/#ecosystem" class="underline hover:text-accent">TradeChecked</a>,
+          A related site, <a href="/#ecosystem" class="underline hover:text-accent">TradeChecked</a>,
           reads the same public registers but is built to answer a single lookup rather than to
           browse. It sits with <a href="/tools" class="underline hover:text-accent">Tools and platforms</a>.
         </p>
@@ -60,7 +61,7 @@ const jsonLd = {
 
     <section class="py-14 md:py-20">
       <div class="container mx-auto px-6 max-w-6xl">
-        <div class="grid gap-6 md:grid-cols-3">
+        <div class="grid gap-6 md:grid-cols-2">
           {dataUtilities.map((site) => (
             <EcosystemCard
               logo={site.logo}
@@ -78,6 +79,7 @@ const jsonLd = {
               brand={site.slug}
             />
           ))}
+          <EcosystemCard name={hdbhood.name} descriptor="Housing and neighbourhoods" description={hdbhood.description} cta="Visit HDBhood" url={hdbhood.url} />
         </div>
       </div>
     </section>
